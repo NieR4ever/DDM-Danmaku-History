@@ -50,6 +50,10 @@ def run():
             for i in range(40):owner.on_event(api.EVENT_DANMAKU,{'room_id':rid,'message':{'kind':'danmaku','text':f'{rid}:{i}','uname':'Test'}})
         owner.on_event(api.EVENT_DANMAKU,{'room_id':'999','message':{'kind':'danmaku','text':'not connected'}})
         assert '999' not in owner.history.rooms
+        owner.on_event(api.EVENT_DANMAKU,{'room_id':'101','message':{'text':'platform snapshot','history':True}})
+        assert owner.history.get('101')[-1]['text']=='101:39'
+        owner.on_event(api.EVENT_DANMAKU,{'room_id':'202','message':{'text':'202:40','timestamp':123}})
+        assert owner.history.get('202')[-1]['timestamp']==123
         p=panes.open_for_tile(N(room={'room_id':'101'}))
         assert len(p._blocks)==30 and p._blocks[0]['text']=='101:10'
         owner.fill();assert len(p._blocks)==30

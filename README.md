@@ -6,7 +6,9 @@
 
 [下载最新版](https://github.com/NieR4ever/DDM-Danmaku-History/releases/latest) · [问题反馈](https://github.com/NieR4ever/DDM-Danmaku-History/issues) · [更新日志](CHANGELOG.md)
 
-Windows | DD 监控室 CE 1.1.5 | MIT 开源
+Windows | DD 监控室 CE 1.1.5 起，已适配 1.1.7 | MIT 开源
+
+DD 1.1.7 的进房历史来自平台，浮窗还可以补入本机收到的实时弹幕。墙外订阅与其他插件共用 32 个房间名额。同一房间可以共享，名额不足时会自动重试。
 
 ## 主要功能
 
